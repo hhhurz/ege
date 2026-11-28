@@ -88,18 +88,18 @@
 #         ans.append(int(r,3))
 # print(min(ans))
 
-ans = []
-for n in range(1,10000):
-    r = f"{n:b}"
-    if n % 3 == 0:
-        r = r + r[-3:]
-        r = int(r,2)
-    else:
-        sum1 = f"{(n % 3) * 3:b}"
-        r = r + sum1
-        r = int(r,2)
-    ans.append([abs(130-r),n])
-print(min(ans, key = lambda x: (x[0], -x[1])))
+# ans = []
+# for n in range(1,10000):
+#     r = f"{n:b}"
+#     if n % 3 == 0:
+#         r = r + r[-3:]
+#         r = int(r,2)
+#     else:
+#         sum1 = f"{(n % 3) * 3:b}"
+#         r = r + sum1
+#         r = int(r,2)
+#     ans.append([abs(130-r),n])
+# print(min(ans, key = lambda x: (x[0], -x[1])))
 
 
 
@@ -121,6 +121,176 @@ print(min(ans, key = lambda x: (x[0], -x[1])))
 #     if num % 21 == 0:
 #         ans.append(num // 21)
 # print(min(ans))
+
+# ans = []
+# for n in range(1,100000):
+#     r = f"{n:b}"
+#     if n % 2 == 0:
+#         r = r + "0"
+#     else:
+#         r = r + "1"
+#     if r.count("1") % 3 == 0:
+#         r = r[2:]
+#         r = "11" + r
+#     else:
+#         r = r[2:]
+#         r = "10" + r
+#     if int(r,2) >= 26:
+#         ans.append(int(n))
+# print(min(ans))
+# ans = []
+# for n in range(1,100000):
+#     r = f"{n:o}"
+#     if (r.count("0") + r.count("2") +r.count("4") +  r.count("6") ) % 2 != 0:
+#         r = r[-3:] + "46"
+#     else:
+#        r1 = f"{ (n % 8) * 5:o}"
+#        r = r1 + r
+#     if int(r,8) == n :
+#         print(n)
+#         break
+#
+#
+#
+#
+# num  = 5 ** 2022 - 2 * 5 ** 1010 + 25 ** 850 + 2500
+# cnt = 0
+# while num:
+#     if num % 5 == 4:
+#         cnt += 1
+#     num //= 5
+# print(cnt)
+
+
+
+# from itertools import product
+#
+# alph = sorted("АКЛМНЯ")
+# ans = []
+#
+# for pos, val in enumerate(product(alph , repeat = 5), start=1):
+#     val = "".join(val)
+#     if val[:2] == "КМ":
+#         ans.append(pos)
+# print(min(ans))
+
+
+
+
+# from itertools import product
+#
+# alph = sorted("ПОБЕДА")
+# ans = []
+#
+# for pos,val in enumerate(product(alph, repeat = 6),start = 1):
+#     val = "".join(val)
+#     if val[0] == "О" and val.count("П") == 1 and val.count("О") == 1 and val.count("Б") == 1 and val.count("Е") ==1 and val.count("Д") == 1 and val.count("А") == 1:
+#         if pos % 2 == 0:
+#             ans.append(pos)
+# print(max(ans))
+
+#
+# from itertools import product
+#
+# alph = sorted("ЯНВАРЬ")
+# ans = []
+#
+# for pos, val in enumerate(product(alph , repeat = 5), start = 1):
+#     val = "".join(val)
+#     if val[0] != "Я" and val.count("Ь") <= 1 and "ЯЯ" not in val:
+#                 ans.append(pos)
+#
+# print(max(ans))
+
+# from turtle import *
+#
+#
+# tracer(0)
+# screensize(100000,10000)
+# m = 10
+# lt(90)
+# for i in range(3):
+#     fd(27 * m)
+#     rt(90)
+#     fd(12 * m)
+#     rt (90)
+# up()
+# fd(4 * m )
+# rt(90)
+# fd(6 * m)
+# lt(90)
+# down()
+# for i in range(4):
+#     fd(83 * m )
+#     rt(90)
+#     fd(77 * m)
+#     rt(90)
+#
+# for x in range(0,7):
+#     for y in range(0,24):
+#         teleport(x*m,y*m)
+#         dot(3,"red")
+#
+# print((28*13)+(84*78)-(7*24))
+#
+#
+#
+#
+# update()
+# done()
+
+# for n in range(1,10000):
+#     r = f"{n:b}"
+#     if r.count("1")% 2== 0:
+#         r = r + "0"
+#         r = r[2:]
+#         r = "10" + r
+#     else:
+#         r = r + "1"
+#         r = r[2:]
+#         r = "11" + r
+#     if int(r,2) <= 19:
+#         print(n)
+
+from string import printable as alph
+def convert(num,sys):
+    res =""
+    while num:
+        res += alph[num%sys]
+        num //= sys
+    return res[::-1] if res else "0"
+
+for n in range(1,10000):
+    r = convert(n,3)
+    if n % 3 == 0:
+        r = "1" + r + "02"
+    else:
+        sum1 = convert((n%3) * 5,3)
+        r = r + sum1
+    if int(r,3) >= 177:
+        print(n)
+        break
+
+
+# num = 3 * 3125 ** 8 + 2 * 625 ** 7 - 4 * 625 ** 6 +3 * 125 ** 5 - 2 * 25 ** 4 - 2025
+# cnt = 0
+# while num:
+#     if num % 25 == 0:
+#         cnt += 1
+#     num //= 25
+# print(cnt)
+
+
+
+# from string import printable as alph
+#
+# for x in alph[:22]:
+#     num1 = int(f"12313{x}57",22)
+#     num2 = int(f"1{x}34561",22)
+#     num = num1 + num2
+#     if num % 21 == 0:
+#         print(int(num//21))
+
 
 
 
