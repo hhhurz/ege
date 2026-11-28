@@ -22,3 +22,7 @@ eval(' and '.join(map(str, [val.count(i) == 1 for i in 'ПОБЕДА']))) or \
 alph = sorted("АЛВОР")
 # Буквы в алфавитном порядке наоборот
 alph = sorted("АЛВОР", reverse = True)
+
+# Формирует все возможные перестановки
+for val in set(permutations("123")):
+    val = "".join(val)
