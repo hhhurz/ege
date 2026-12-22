@@ -748,17 +748,53 @@ for l in range(1,10000):
 #                 print(pos)
 
 
-from itertools import product
-from string import printable as alph
-cnt = 0
-for val in product(alph[:12], repeat = 5):
-    val = "".join(val)
-    if val[0] != "0":
-        if val.count("7") == 1:
-            for i in val:
-                if i > "8":
-                    val = val.replace(i,"*")
-            if val.count("*") <= 3:
-                cnt += 1
-print(cnt)
+# from itertools import product
+# from string import printable as alph
+# cnt = 0
+# for val in product(alph[:12], repeat = 5):
+#     val = "".join(val)
+#     if val[0] != "0":
+#         if val.count("7") == 1:
+#             for i in val:
+#                 if i > "8":
+#                     val = val.replace(i,"*")
+#             if val.count("*") <= 3:
+#                 cnt += 1
+# print(cnt)
 
+
+
+
+
+
+from itertools import permutations
+
+graphs = "BA AH HF FE EG GB BC CD DF GC".split()
+matrix= "47 458 67 125 246 35 138 27".split()
+
+for line in permutations("ABHFEGCBD"):
+    if all(str(line.index(i) + 1) in matrix[line.index(j)] for j,i in graphs):
+        print(*line)
+
+
+# from math import ceil,log2
+# l = 257
+# for n in range(1,100000):
+#     i = ceil(log2(n))
+#     I = ceil(i*l/8)
+#     if I * 295740 <= 33 * 1024 * 1024:
+#         print(n)
+
+# from itertools import permutations,product
+#
+# def f(x,y,z,w):
+#     return ((z <= x)) <= (x == y) or not w
+#
+# for x1,x2,x3,x4,x5 in product([0,1],repeat = 5):
+#     table = [(x1,0,1,0),
+#              (0,x2,x3,0),
+#              (x4,1,1,x5)]
+#     if len(set(table)) == len(table):
+#         for p in permutations("xzyw"):
+#             if [f(**dict(zip(p,t))) for t in table] == [0,0,0]:
+#                 print(*p, sep = "")
