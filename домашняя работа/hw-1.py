@@ -766,15 +766,15 @@ for l in range(1,10000):
 
 
 
-
-from itertools import permutations
-
-graphs = "BA AH HF FE EG GB BC CD DF GC".split()
-matrix= "47 458 67 125 246 35 138 27".split()
-
-for line in permutations("ABHFEGCBD"):
-    if all(str(line.index(i) + 1) in matrix[line.index(j)] for j,i in graphs):
-        print(*line)
+#
+# from itertools import permutations
+#
+# graphs = "BA AH HF FE EG GB BC CD DF GC".split()
+# matrix= "47 458 67 125 246 35 138 27".split()
+#
+# for line in permutations("ABHFEGCBD"):
+#     if all(str(line.index(i) + 1) in matrix[line.index(j)] for j,i in graphs):
+#         print(*line)
 
 
 # from math import ceil,log2
@@ -798,3 +798,97 @@ for line in permutations("ABHFEGCBD"):
 #         for p in permutations("xzyw"):
 #             if [f(**dict(zip(p,t))) for t in table] == [0,0,0]:
 #                 print(*p, sep = "")
+
+
+# for n in range(1,10000):
+#     r = f"{n:b}"
+#     if n % 3 == 0:
+#         r = r + r[-3:]
+#     else:
+#         r = r + f'{((n % 3) + 1) * 3:b}'
+#     # r = int(r,2)
+#     # if n in (12,4):
+#     #     print(n,r)
+#     if int(r,2) <= 416:
+#         print(int(r,2))
+
+# num = 4 * 25 ** 2022 - 2 * 5 ** 2000 + 125 ** 1011 - 3 * 5 ** 100 - 660
+# cnt = 0
+# while num:
+#     if num % 5 == 4:
+#         cnt += 1
+#     num //= 5
+# print(cnt)
+
+# from string import printable as alph
+# for x in alph[:15]:
+#     num1 = int(f"97968{x}13",15)
+#     num2 = int(f"7{x}213",15)
+#     num = num1 + num2
+#     if num % 14 == 0:
+#         print(num // 14)
+#         break
+
+from string import printable as alph
+
+# for x in range(1,2401):
+#     num = 7 * 9  ** 210  + 6 * 9 ** 110 - x
+#     cnt = 0
+#     while num:
+#         if num % 9 == 0:
+#             cnt += 1
+#         num //= 9
+#     if cnt == 100:
+#         print(x)
+
+
+#
+# from turtle import *
+#
+# tracer(0)
+# screensize(10000,10000)
+# m = 10
+#
+# for i in range(2):
+#     fd(1 *m)
+#     lt(270)
+#     fd(16 * m)
+#     rt(90)
+# up()
+# bk(4 *m)
+# rt(90)
+# fd(10*m)
+# lt(90)
+# down()
+# for i in range(2):
+#     fd(17 *m)
+#     rt(90)
+#     fd(7*m)
+#     rt(90)
+#
+# for x in range(0,2):
+#     for y in range(-16,-9):
+#         teleport(x *m, y *m)
+#         dot(3,"red")
+#
+# update()
+# done()
+
+
+# from itertools import permutations
+# graphs = "ГВ ВБ БА БД ДК КЕ ЕГ ЕВ ВД ДЕ".split()
+# matrix ="27 1567 67 5 246 2357 1236".split()
+#
+# for line in permutations("ГВБАДКЕ"):
+#     if all(str(line.index(i) + 1) in matrix[line.index(j)] for i,j in graphs):
+#         print(*line)
+
+# from itertools import product,permutations
+#
+# def f(x,y,z,w):
+#     return not((x <= w) <= (w ==z))
+# for x1,x2,x3,x4,x5 in product([0,1], repeat = 5):
+#     table = [(x1,0,1,0),
+#              (0,x2,x3,0),
+#              (x4,1,1,x5)]
+#     if len(set(table)) == len(table)
